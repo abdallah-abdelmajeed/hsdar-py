@@ -1,0 +1,21 @@
+Plot boundary shapefile: SVREC_final_plot_7m.shp
+
+Source: Volpato, L., Wright, E., & Gomez, F. (2023). Digital Phenotyping in
+Plant Breeding: Evaluating Relative Maturity, Stand Count, and Plant Height
+in Dry Beans via RGB Drone-Based Imagery and Deep Learning Approaches.
+Zenodo. https://doi.org/10.5281/zenodo.7922584
+
+License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+264 real dry bean (Phaseolus vulgaris) breeding-trial plots from the
+Michigan State University dry bean breeding program, Saginaw Valley
+Research and Extension Center (SVREC), 2022 planting season. Included here
+(geometry + breeding metadata only, no imagery) as a real-world example of
+a field-plot shapefile for use with hsdarModern::extract_by_plot() and
+vi_by_plot(). See vignette("field_workflow") for a worked example.
+
+Note: only the plot boundary shapefile is bundled here; the original
+drone orthomosaic imagery (multiple GB) is not included. The accompanying
+vignette pairs this real shapefile with band values simulated via
+prosail(), since a real matching raster of that size cannot be bundled
+in an R package.

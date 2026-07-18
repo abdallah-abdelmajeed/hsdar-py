@@ -1,0 +1,65 @@
+{% set name = "hsdar-py" %}
+{% set version = "1.0.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  # sha256: UPDATE_AFTER_UPLOAD
+
+build:
+  noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.9
+    - pip
+    - setuptools >=64
+    - wheel
+  run:
+    - python >=3.9
+    - numpy >=1.20.0
+    - scipy >=1.7.0
+    - pandas >=1.3.0
+    - xarray >=0.18.0
+    - rioxarray >=0.7.0
+    - netcdf4 >=1.5.0
+    - h5py >=3.0.0
+    - rasterio >=1.2.0
+    - scikit-image >=0.18.0
+    - statsmodels >=0.13.0
+
+test:
+  imports:
+    - hsdar_py
+    - hsdar_py.models
+  requires:
+    - pytest
+  source_files:
+    - tests
+  commands:
+    - pytest tests -v
+
+about:
+  home: https://github.com/abdallah-abdelmajeed/hsdar-py
+  doc_url: https://abdallah-abdelmajeed.github.io/hsdar-py/
+  dev_url: https://github.com/abdallah-abdelmajeed/hsdar-py
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+  license_family: GPL
+  summary: Modern Hyperspectral Data Analysis for Vegetation Stress (Python).
+  description: |
+    Clean-room re-implementation of the hsdar package for hyperspectral data
+    analysis. Provides PROSPECT, PROSAIL, and SCOPE radiative transfer models,
+    vegetation index calculations, and support for modern spectral data formats
+    (ENVI, GeoTIFF, NetCDF, HDF5, images).
+
+extra:
+  recipe-maintainers:
+    - abdallah-abdelmajeed
+  faìr:
+    doi: 10.5281/zenodo.XXXXXXX

@@ -1,0 +1,35 @@
+File: sentinel2_svrec_2022_s2a.tif
+
+Source: Copernicus Sentinel-2A satellite, processed to Level-2A (surface
+reflectance) by ESA/Copernicus. Accessed via Microsoft Planetary Computer
+(https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a).
+
+Scene: S2A_MSIL2A_20220929T163101_R083_T16TGP_20220930T063028
+Acquisition: 2022-09-29, 16:31 UTC
+Location: Saginaw Valley Research & Extension Center (SVREC), Michigan, USA
+Cloud cover: 3.8%
+Spatial resolution: 10m (B03/B04/B08) and 20m resampled to 10m (B05/B11)
+
+Bands in file (5 layers):
+  1: green (B03, 560 nm)
+  2: red (B04, 665 nm)
+  3: red_edge (B05, 705 nm)
+  4: nir (B08, 842 nm)
+  5: swir (B11, 1610 nm)
+
+Values: Surface reflectance [0-1] (Sentinel-2 L2A DN / 10000)
+CRS: EPSG:32617 (WGS 84 / UTM zone 17N)
+Spatial extent: ~1.2km x 1.5km window centered on the SVREC trial field
+
+This scene intentionally matches the planting year (2022) of the
+dry_bean_plots/ shapefile to allow genuinely paired real data analysis.
+Note that Sentinel-2 10m resolution is too coarse to resolve individual
+plant breeding row plots (0.93m wide) -- meaningful plot-scale analysis
+requires drone/airborne imagery. Block-level (replicate-level) statistics
+ARE feasible with S2 data. See vignette("field_workflow") for a worked
+example explaining the mixed-pixel effect and resolution limitations.
+
+License:
+  Copernicus Sentinel data processed by ESA. Free use under the Sentinel
+  Data Policy: https://sentinel.esa.int/documents/247904/690755/
+  Sentinel_Data_Legal_Notice
